@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">◉</span>
+    <div>
+      <h1>Token Radar</h1>
+      <p class="sub">Pre-token protocols ranked by what their launch would be worth · snapshot <span id="asof">—</span></p>
+    </div>
+  </div>
+  <div class="topmeta">
+    <span id="floor">—</span>
+    <span class="model-tag">model radar-2</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h2>The next token launches, ranked before they happen</h2>
+    <p class="lede">Every protocol below records no token in DefiLlama's snapshot — no market cap, no CoinGecko id, no symbol — and is not a wrapped, staked or bridged product of a token that already trades. The radar scores each one on its own figures and puts the strongest launch first. Protocols whose token already trades are set aside, never ranked: the market has already priced them.</p>
+    <div class="stats">
+      <div class="stat"><span class="stat-num" id="stat-board">—</span><span class="stat-label">protocols ranked</span></div>
+      <div class="stat"><span class="stat-num" id="stat-watch">—</span><span class="stat-label">on the watchlist</span></div>
+      <div class="stat"><span class="stat-num" id="stat-top">—</span><span class="stat-label">top implied value</span></div>
+      <div class="stat"><span class="stat-num" id="stat-live">—</span><span class="stat-label">live tokens set aside</span></div>
+    </div>
+  </section>
+
+  <section class="model" id="model">
+    <h2>How the radar scores</h2>
+    <p class="formula">implied = 0.30 × TVL<sup>0.9</sup> × (10<sup>9</sup>)<sup>0.1</sup> × growth × maturity × breadth × novelty</p>
+    <ul class="factors">
+      <li><strong>TVL, with diminishing returns.</strong> A launch is worth a fraction of the value already locked, but the fraction shrinks as the protocol grows (exponent 0.9), so one $2.7B protocol cannot dwarf the whole board.</li>
+      <li><strong>Growth.</strong> 1 + 0.6 × the 7-day TVL change, clamped to −50%…+150%. A protocol whose TVL is growing is worth more than one the same size that is shrinking.</li>
+      <li><strong>Maturity.</strong> 0.65 + 0.35 × age ÷ 1095 days. The longer a protocol has run with no token on record, the more mature its launch would be. Unknown age counts as 365 days.</li>
+      <li><strong>Breadth.</strong> 1 + 0.05 per extra chain, up to four. A protocol live on more chains has more surface for a launch.</li>
+      <li><strong>Novelty.</strong> Up to +15% for a protocol younger than 180 days that already holds serious TVL — the early find the radar exists to surface.</li>
+    </ul>
+    <p class="caveat">The snapshot carries TVL, category, chains, age and 7-day change. It carries no fees, no users, no yields and no airdrop data, so the radar does not pretend to know them. "Records no token" is a record, not proof: a protocol may have a token the record does not carry. Implied value is this entry's own claim, never make.fun's, and never a price.</p>
+  </section>
+
+  <section class="spotlight" id="spotlight">
+    <h2>Top 5 by implied value</h2>
+    <div class="cards" id="spotlight-cards"></div>
+  </section>
+
+  <section class="board" id="board">
+    <h2>The board</h2>
+    <div class="controls">
+      <label class="ctl">Search <input id="q" type="search" placeholder="name, slug or category" autocomplete="off"></label>
+      <label class="ctl">Category <select id="cat"><option value="">All categories</option></select></label>
+      <label class="ctl">Chain <select id="chain"><option value="">All chains</option></select></label>
+      <div class="tabs" role="tablist" aria-label="Board view">
+        <button id="tab-pre" class="tab active" type="button" role="tab" aria-selected="true">Pre-token</button>
+        <button id="tab-live" class="tab" type="button" role="tab" aria-selected="false">Live token</button>
+      </div>
+      <label class="ctl check"><input id="watch" type="checkbox"> Watchlist only</label>
+      <label class="ctl">Sort <select id="sort">
+        <option value="implied">Implied value</option>
+        <option value="tvl">TVL</option>
+        <option value="age">Age (oldest first)</option>
+        <option value="name">Name</option>
+      </select></label>
+    </div>
+    <p class="count" id="count">—</p>
+    <div class="table-wrap">
+      <table id="rows">
+        <thead>
+          <tr>
+            <th class="num">Rank</th>
+            <th>Protocol</th>
+            <th>Category</th>
+            <th>Chains</th>
+            <th class="num">TVL</th>
+            <th class="num">7d</th>
+            <th class="num">Age</th>
+            <th>Implied value</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="empty" hidden>No protocol matches these filters.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Source: <span id="source">—</span> · frozen snapshot, never updated live. Board and dashboard generated by <code>main.ts</code> from that snapshot alone; the page fetches nothing and needs no network.</p>
+  <p>Implied value is this entry's own estimate from the snapshot's figures. It is not a price, not a prediction and not financial advice.</p>
+</footer>
+
+<dialog id="detail" aria-labelledby="detail-name">
+  <form method="dialog" class="detail-close"><button type="submit" aria-label="Close">✕</button></form>
+  <div id="detail-body"></div>
+</dialog>
+
+<script src="farm.js"></script>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
